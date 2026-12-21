@@ -73,11 +73,11 @@
             'page-margin': '24px',
           },
           fontFamily: {
-            'display': ['"Poppins"', '"Noto Sans Devanagari"', 'sans-serif'],
-            'headline': ['"Poppins"', '"Noto Sans Devanagari"', 'sans-serif'],
-            'title': ['"Poppins"', '"Noto Sans Devanagari"', 'sans-serif'],
-            'body': ['"Inter"', '"Noto Sans Devanagari"', 'sans-serif'],
-            'label': ['"Inter"', '"Noto Sans Devanagari"', 'sans-serif'],
+            'display': ['"Fraunces"', '"Noto Sans Devanagari"', 'serif'],
+            'headline': ['"Fraunces"', '"Noto Sans Devanagari"', 'serif'],
+            'title': ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
             'mono': ['"JetBrains Mono"', 'monospace'],
           },
           fontSize: {
@@ -115,7 +115,7 @@
       },
     };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
