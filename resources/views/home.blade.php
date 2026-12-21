@@ -625,10 +625,6 @@
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="{{ route('gallery') }}?upload=1" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-secondary transition-colors">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_a_photo</span>
-            <span>Add Photo</span>
-          </a>
           <a href="{{ route('gallery') }}" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-primary-container/40 transition-colors">
             <span>View Full Gallery →</span>
           </a>
@@ -667,10 +663,6 @@
         </p>
       </div>
       <div class="flex flex-wrap gap-3 shrink-0">
-        <a href="{{ route('blogs') }}?write=1" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-secondary transition-colors">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
-          <span>Write Blog</span>
-        </a>
         <a href="{{ route('blogs') }}" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-primary-container/40 transition-colors">
           <span>View All Blogs →</span>
         </a>

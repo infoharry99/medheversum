@@ -40,10 +40,10 @@ class WebsiteTest extends TestCase
             ->assertSee('lower &amp; T-shirt', false);
         $this->get('/gallery')->assertStatus(200)
             ->assertSee('Photo Gallery')
-            ->assertSee('Upload New Gallery Photo');
+            ->assertDontSee('Upload New Gallery Photo');
         $this->get('/blogs')->assertStatus(200)
             ->assertSee('Gurukulam Blogs')
-            ->assertSee('Publish New Blog Article');
+            ->assertDontSee('Publish New Blog Article');
         $this->get('/blogs/reduce-screen-time-mobile-addiction-naturally')->assertStatus(200)
             ->assertSee('How to Reduce Screen Time');
     }
@@ -103,51 +103,59 @@ class WebsiteTest extends TestCase
         ]);
     }
 
-    public function test_gallery_photo_can_be_uploaded_and_deleted(): void
+    public function test_admin_panel_requires_auth_and_manages_enquiries_blogs_and_gallery(): void
     {
-        $file = UploadedFile::fake()->image('sunday-mega-class.jpg', 800, 600);
+        // Unauthenticated visitors are redirected to login
+        $this->get('/admin')->assertRedirect(route('admin.login'));
+        $this->post('/admin/blogs', ['title' => 'Blocked'])->assertRedirect(route('admin.login'));
+        $this->post('/admin/gallery', ['title' => 'Blocked'])->assertRedirect(route('admin.login'));
 
-        $response = $this->post('/gallery', [
-            'title' => 'Sunday Blindfold Demo',
-            'category' => 'Blindfold Activities',
-            'caption' => 'Students reading books blindfolded.',
-            'photo' => $file,
-        ]);
+        // Log in as admin
+        $this->post('/admin/login', [
+            'email' => 'admin@medhaversum.in',
+            'password' => 'Medhaversum@2026',
+        ])->assertRedirect(route('admin.dashboard'));
 
-        $response->assertRedirect(route('gallery'));
-        $response->assertSessionHas('gallery_success');
+        $this->get('/admin')->assertStatus(200)
+            ->assertSee('Gurukulam Admin Dashboard')
+            ->assertSee('Analytics &amp; Overview', false)
+            ->assertSee('Contact &amp; Assessment Enquiries', false);
 
-        $this->get('/gallery')->assertStatus(200)->assertSee('Sunday Blindfold Demo');
-        $this->get('/')->assertStatus(200)->assertSee('Sunday Blindfold Demo');
-
-        $photo = \App\Models\GalleryPhoto::firstOrFail();
-        $this->delete('/gallery/' . $photo->id)->assertRedirect(route('gallery'));
-        $this->assertDatabaseCount('gallery_photos', 0);
-
-        if (File::isDirectory(public_path('uploads/gallery')) && count(File::files(public_path('uploads/gallery'))) === 0) {
-            File::deleteDirectory(public_path('uploads/gallery'));
-        }
-    }
-
-    public function test_blog_post_can_be_published_viewed_and_deleted(): void
-    {
-        $response = $this->post('/blogs', [
+        // Publish blog from admin and verify it appears on public /blogs & /
+        $this->post('/admin/blogs', [
             'title' => 'Building Calm Focus Before Exams',
             'category' => 'Parenting & Focus',
             'author' => 'Dr. Mahesh Sahu (PT)',
             'excerpt' => 'Simple 10-minute breathing and Trataka habits for exam readiness.',
             'content' => "First paragraph about calm focus.\n\nSecond paragraph about Trataka.",
-        ]);
-
-        $response->assertRedirect(route('blogs'));
-        $response->assertSessionHas('blog_success');
+        ])->assertRedirect(route('admin.dashboard') . '#blogs');
 
         $this->get('/blogs')->assertStatus(200)->assertSee('Building Calm Focus Before Exams');
         $this->get('/')->assertStatus(200)->assertSee('Building Calm Focus Before Exams');
         $this->get('/blogs/building-calm-focus-before-exams')->assertStatus(200)->assertSee('First paragraph about calm focus.');
 
         $post = \App\Models\BlogPost::firstOrFail();
-        $this->delete('/blogs/' . $post->id)->assertRedirect(route('blogs'));
+        $this->delete('/admin/blogs/' . $post->id)->assertRedirect(route('admin.dashboard') . '#blogs');
         $this->assertDatabaseCount('blog_posts', 0);
+
+        // Upload gallery photo from admin and verify it appears on public /gallery & /
+        $file = UploadedFile::fake()->image('sunday-mega-class.jpg', 800, 600);
+        $this->post('/admin/gallery', [
+            'title' => 'Sunday Blindfold Demo',
+            'category' => 'Blindfold Activities',
+            'caption' => 'Students reading books blindfolded.',
+            'photo' => $file,
+        ])->assertRedirect(route('admin.dashboard') . '#gallery');
+
+        $this->get('/gallery')->assertStatus(200)->assertSee('Sunday Blindfold Demo');
+        $this->get('/')->assertStatus(200)->assertSee('Sunday Blindfold Demo');
+
+        $photo = \App\Models\GalleryPhoto::firstOrFail();
+        $this->delete('/admin/gallery/' . $photo->id)->assertRedirect(route('admin.dashboard') . '#gallery');
+        $this->assertDatabaseCount('gallery_photos', 0);
+
+        if (File::isDirectory(public_path('uploads/gallery')) && count(File::files(public_path('uploads/gallery'))) === 0) {
+            File::deleteDirectory(public_path('uploads/gallery'));
+        }
     }
 }

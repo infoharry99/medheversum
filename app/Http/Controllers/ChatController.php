@@ -132,10 +132,10 @@ class ChatController extends Controller
             ],
             [
                 'id' => 'gallery',
-                'keywords' => ['gallery', 'photo', 'photos', 'picture', 'pictures', 'image', 'images', 'upload', 'tasveer', 'album'],
+                'keywords' => ['gallery', 'photo', 'photos', 'picture', 'pictures', 'image', 'images', 'tasveer', 'album'],
                 'weight' => 3,
                 'title' => 'Photo Gallery',
-                'answer' => "**Medhaversum Gurukulam Photo Gallery (`/gallery`):**\n• Browse photos from **Sunday Mega Classes**, **Blindfold Activities**, **Yoga & Meditation**, and **Summer Camp & Events**.\n• You can also upload new photos directly using the **Add Photo** button on `/gallery` (supports JPG, PNG, and WEBP up to 5 MB).",
+                'answer' => "**Medhaversum Gurukulam Photo Gallery (`/gallery`):**\n• Browse photos from **Sunday Mega Classes**, **Blindfold Activities**, **Yoga & Meditation**, and **Summer Camp & Events**.",
                 'suggestions' => ['Sunday Schedule', '7 Student Protocols', 'Book Free Assessment'],
             ],
             [
@@ -143,7 +143,7 @@ class ChatController extends Controller
                 'keywords' => ['blog', 'blogs', 'article', 'articles', 'post', 'posts', 'read', 'tips', 'parenting'],
                 'weight' => 3,
                 'title' => 'Gurukulam Blogs & Parenting Guides',
-                'answer' => "**Medhaversum Gurukulam Blogs (`/blogs`):**\n• Read articles on reducing screen time & mobile addiction, Blindfold Activities, Yoga Nidra, Trataka, and child focus habits.\n• You can also publish new articles using the **Write Blog** button on `/blogs`.",
+                'answer' => "**Medhaversum Gurukulam Blogs (`/blogs`):**\n• Read articles on reducing screen time & mobile addiction, Blindfold Activities, Yoga Nidra, Trataka, and child focus habits.",
                 'suggestions' => ['Photo Gallery', 'Sunday Schedule', 'Book Free Assessment'],
             ],
             [
