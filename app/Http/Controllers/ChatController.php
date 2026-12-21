@@ -139,6 +139,14 @@ class ChatController extends Controller
                 'suggestions' => ['Sunday Schedule', '7 Student Protocols', 'Book Free Assessment'],
             ],
             [
+                'id' => 'blogs',
+                'keywords' => ['blog', 'blogs', 'article', 'articles', 'post', 'posts', 'read', 'tips', 'parenting'],
+                'weight' => 3,
+                'title' => 'Gurukulam Blogs & Parenting Guides',
+                'answer' => "**Medhaversum Gurukulam Blogs (`/blogs`):**\n• Read articles on reducing screen time & mobile addiction, Blindfold Activities, Yoga Nidra, Trataka, and child focus habits.\n• You can also publish new articles using the **Write Blog** button on `/blogs`.",
+                'suggestions' => ['Photo Gallery', 'Sunday Schedule', 'Book Free Assessment'],
+            ],
+            [
                 'id' => 'booking',
                 'keywords' => ['book', 'booking', 'appointment', 'slot', 'register', 'enroll', 'admission', 'join', 'form'],
                 'weight' => 2,

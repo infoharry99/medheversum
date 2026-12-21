@@ -36,7 +36,9 @@ class GalleryController extends Controller
             ])->all()
             : $this->defaultShowcase();
 
-        return view('home', compact('galleryPhotos'));
+        $blogPosts = BlogController::homePosts();
+
+        return view('home', compact('galleryPhotos', 'blogPosts'));
     }
 
     public function index(): View

@@ -656,6 +656,53 @@
     </div>
   </section>
 
+  <!-- Latest Blogs Section -->
+  <section id="blogs" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-xl py-section-sm md:py-section border-b border-light-outline-variant">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8">
+      <div>
+        <p class="font-label text-label-md text-light-secondary uppercase tracking-wider">Parenting &amp; Brain Science</p>
+        <h2 class="mt-2 font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">Latest Blogs &amp; Guides</h2>
+        <p class="mt-2 font-body text-body-md text-light-on-surface-variant max-w-2xl">
+          Insights from Dr. Mahesh Sahu (PT) on reducing screen time, Blindfold Activities, Yoga Nidra, and building calm focus.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="{{ route('blogs') }}?write=1" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-secondary transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+          <span>Write Blog</span>
+        </a>
+        <a href="{{ route('blogs') }}" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-primary-container/40 transition-colors">
+          <span>View All Blogs →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      @foreach(array_slice($blogPosts ?? [], 0, 3) as $post)
+        <article class="hover-card rounded-xl overflow-hidden bg-light-surface-container-low border border-light-outline-variant flex flex-col">
+          <a href="{{ route('blogs.show', $post['slug']) }}" class="block aspect-[16/10] overflow-hidden bg-light-surface-container">
+            <img src="{{ $post['image_url'] }}" alt="{{ $post['title'] }}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+          </a>
+          <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 font-mono text-mono-sm text-light-secondary">
+                <span>{{ $post['category'] }}</span>
+                <span>{{ $post['date'] }}</span>
+              </div>
+              <h3 class="mt-2 font-title text-title-md text-light-primary leading-snug">
+                <a href="{{ route('blogs.show', $post['slug']) }}" class="hover:underline">{{ $post['title'] }}</a>
+              </h3>
+              <p class="mt-1.5 font-body text-body-sm text-light-on-surface-variant line-clamp-3">{{ $post['excerpt'] }}</p>
+            </div>
+            <a href="{{ route('blogs.show', $post['slug']) }}" class="font-label text-label-md text-light-primary hover:text-light-secondary">
+              Read Article →
+            </a>
+          </div>
+        </article>
+      @endforeach
+    </div>
+  </section>
+
   <!-- Visit & Book Assessment -->
   <section id="book" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-xl py-section-sm md:py-section">
     <div id="visit" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">

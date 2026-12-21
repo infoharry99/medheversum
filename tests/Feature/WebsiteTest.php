@@ -41,6 +41,11 @@ class WebsiteTest extends TestCase
         $this->get('/gallery')->assertStatus(200)
             ->assertSee('Photo Gallery')
             ->assertSee('Upload New Gallery Photo');
+        $this->get('/blogs')->assertStatus(200)
+            ->assertSee('Gurukulam Blogs')
+            ->assertSee('Publish New Blog Article');
+        $this->get('/blogs/reduce-screen-time-mobile-addiction-naturally')->assertStatus(200)
+            ->assertSee('How to Reduce Screen Time');
     }
 
     public function test_ai_chat_responds_to_website_queries(): void
@@ -122,5 +127,27 @@ class WebsiteTest extends TestCase
         if (File::isDirectory(public_path('uploads/gallery')) && count(File::files(public_path('uploads/gallery'))) === 0) {
             File::deleteDirectory(public_path('uploads/gallery'));
         }
+    }
+
+    public function test_blog_post_can_be_published_viewed_and_deleted(): void
+    {
+        $response = $this->post('/blogs', [
+            'title' => 'Building Calm Focus Before Exams',
+            'category' => 'Parenting & Focus',
+            'author' => 'Dr. Mahesh Sahu (PT)',
+            'excerpt' => 'Simple 10-minute breathing and Trataka habits for exam readiness.',
+            'content' => "First paragraph about calm focus.\n\nSecond paragraph about Trataka.",
+        ]);
+
+        $response->assertRedirect(route('blogs'));
+        $response->assertSessionHas('blog_success');
+
+        $this->get('/blogs')->assertStatus(200)->assertSee('Building Calm Focus Before Exams');
+        $this->get('/')->assertStatus(200)->assertSee('Building Calm Focus Before Exams');
+        $this->get('/blogs/building-calm-focus-before-exams')->assertStatus(200)->assertSee('First paragraph about calm focus.');
+
+        $post = \App\Models\BlogPost::firstOrFail();
+        $this->delete('/blogs/' . $post->id)->assertRedirect(route('blogs'));
+        $this->assertDatabaseCount('blog_posts', 0);
     }
 }
