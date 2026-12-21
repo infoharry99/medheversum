@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 class WebsiteTest extends TestCase
@@ -36,6 +38,9 @@ class WebsiteTest extends TestCase
             ->assertSee('Non-Refundable')
             ->assertSee('no junk food')
             ->assertSee('lower &amp; T-shirt', false);
+        $this->get('/gallery')->assertStatus(200)
+            ->assertSee('Photo Gallery')
+            ->assertSee('Upload New Gallery Photo');
     }
 
     public function test_ai_chat_responds_to_website_queries(): void
@@ -91,5 +96,31 @@ class WebsiteTest extends TestCase
             'child_age' => 8,
             'phone' => '+91 98933 62477',
         ]);
+    }
+
+    public function test_gallery_photo_can_be_uploaded_and_deleted(): void
+    {
+        $file = UploadedFile::fake()->image('sunday-mega-class.jpg', 800, 600);
+
+        $response = $this->post('/gallery', [
+            'title' => 'Sunday Blindfold Demo',
+            'category' => 'Blindfold Activities',
+            'caption' => 'Students reading books blindfolded.',
+            'photo' => $file,
+        ]);
+
+        $response->assertRedirect(route('gallery'));
+        $response->assertSessionHas('gallery_success');
+
+        $this->get('/gallery')->assertStatus(200)->assertSee('Sunday Blindfold Demo');
+        $this->get('/')->assertStatus(200)->assertSee('Sunday Blindfold Demo');
+
+        $photo = \App\Models\GalleryPhoto::firstOrFail();
+        $this->delete('/gallery/' . $photo->id)->assertRedirect(route('gallery'));
+        $this->assertDatabaseCount('gallery_photos', 0);
+
+        if (File::isDirectory(public_path('uploads/gallery')) && count(File::files(public_path('uploads/gallery'))) === 0) {
+            File::deleteDirectory(public_path('uploads/gallery'));
+        }
     }
 }

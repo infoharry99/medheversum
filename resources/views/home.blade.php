@@ -613,6 +613,49 @@
     </div>
   </section>
 
+  <!-- Photo Gallery Section -->
+  <section id="gallery" class="bg-light-surface-container-low border-y border-light-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-xl py-section-sm md:py-section">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8">
+        <div>
+          <p class="font-label text-label-md text-light-secondary uppercase tracking-wider">Gurukulam Moments</p>
+          <h2 class="mt-2 font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">Photo Gallery</h2>
+          <p class="mt-2 font-body text-body-md text-light-on-surface-variant max-w-2xl">
+            Moments from Sunday Offline Mega Classes, Blindfold Reading, Yoga &amp; Meditation, and Summer Camp activities.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="{{ route('gallery') }}?upload=1" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-secondary transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_a_photo</span>
+            <span>Add Photo</span>
+          </a>
+          <a href="{{ route('gallery') }}" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-primary-container/40 transition-colors">
+            <span>View Full Gallery →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        @foreach(array_slice($galleryPhotos ?? [], 0, 4) as $photo)
+          <a href="{{ route('gallery') }}" class="hover-card group rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="{{ $photo['url'] }}" alt="{{ $photo['title'] }}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-light-primary/90 text-light-on-primary font-label text-label-sm">
+                {{ $photo['category'] }}
+              </span>
+            </div>
+            <div class="p-gutter-md">
+              <h3 class="font-title text-title-sm text-light-primary line-clamp-1">{{ $photo['title'] }}</h3>
+              @if(!empty($photo['caption']))
+                <p class="mt-1 font-body text-body-sm text-light-on-surface-variant line-clamp-2">{{ $photo['caption'] }}</p>
+              @endif
+            </div>
+          </a>
+        @endforeach
+      </div>
+    </div>
+  </section>
+
   <!-- Visit & Book Assessment -->
   <section id="book" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-xl py-section-sm md:py-section">
     <div id="visit" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">

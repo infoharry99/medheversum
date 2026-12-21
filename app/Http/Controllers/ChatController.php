@@ -131,6 +131,14 @@ class ChatController extends Controller
                 'suggestions' => ['7 Student Protocols', 'Plans & Fees', 'Book Free Assessment'],
             ],
             [
+                'id' => 'gallery',
+                'keywords' => ['gallery', 'photo', 'photos', 'picture', 'pictures', 'image', 'images', 'upload', 'tasveer', 'album'],
+                'weight' => 3,
+                'title' => 'Photo Gallery',
+                'answer' => "**Medhaversum Gurukulam Photo Gallery (`/gallery`):**\n• Browse photos from **Sunday Mega Classes**, **Blindfold Activities**, **Yoga & Meditation**, and **Summer Camp & Events**.\n• You can also upload new photos directly using the **Add Photo** button on `/gallery` (supports JPG, PNG, and WEBP up to 5 MB).",
+                'suggestions' => ['Sunday Schedule', '7 Student Protocols', 'Book Free Assessment'],
+            ],
+            [
                 'id' => 'booking',
                 'keywords' => ['book', 'booking', 'appointment', 'slot', 'register', 'enroll', 'admission', 'join', 'form'],
                 'weight' => 2,
